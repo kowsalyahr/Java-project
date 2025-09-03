@@ -1,0 +1,47 @@
+package utilities;
+
+import java.io.IOException;
+
+import org.testng.annotations.DataProvider;
+
+public class Dataproviders {
+
+    ExcelUtils excel;
+
+
+
+	@DataProvider(name = "inviteCodeOptions")
+    public Object[][] getInviteCodeOptions() {
+        return new Object[][] {
+            { "YXAA4UZQ" },
+            { "" }
+        };
+	
+	}
+	
+	@DataProvider(name = "loginData")
+    public Object[][] getLoginData() throws IOException  {
+		ExcelUtils excel = new ExcelUtils();
+        excel.setExcelFile("src/test/resources/testdata/TestData(1).xlsx", "sheet");
+        return excel.getTestData();
+	}
+	
+	@DataProvider(name = "webinarTypes")
+	public Object[][] provideTypes() {
+	    return new Object[][] {
+	        {"new"},
+	        {"new"}
+	    };
+	}
+}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	

@@ -1,0 +1,30 @@
+package test_cases;
+
+import org.testng.annotations.Test;
+
+import page_objects.Classroom_Page;
+import test_base.Common_Class;
+import utilities.Dataproviders;
+
+public class TC_Login  extends Common_Class {
+
+	
+	
+	@Test(dataProvider = "loginData", dataProviderClass = Dataproviders.class)
+	public void users_login(){
+		
+		
+		Classroom_Page classroom = new Classroom_Page(driver);
+		   
+        
+		
+		
+		
+		
+		
+	}
+	
+	
+
+	
+}

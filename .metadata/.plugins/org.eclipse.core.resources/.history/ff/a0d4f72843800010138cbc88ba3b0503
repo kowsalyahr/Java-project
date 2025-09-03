@@ -1,0 +1,43 @@
+package utilities;
+
+import org.testng.annotations.DataProvider;
+
+public class Dataproviders {
+
+    ExcelUtils excel;
+
+
+
+	@DataProvider(name = "inviteCodeOptions")
+    public Object[][] getInviteCodeOptions() {
+        return new Object[][] {
+            { "YXAA4UZQ" },
+            { "" }
+        };
+	
+	}
+	
+	@DataProvider(name = "loginData")
+    public Object[][] getLoginData() {
+        return excel.getTestData();
+    }
+	
+	@DataProvider(name = "webinarTypes")
+	public Object[][] provideTypes() {
+	    return new Object[][] {
+	        {"new"},
+	        {"new"}
+	    };
+	}
+}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	

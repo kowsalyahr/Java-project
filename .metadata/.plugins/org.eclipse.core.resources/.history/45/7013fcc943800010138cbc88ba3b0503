@@ -1,0 +1,81 @@
+package utilities;
+	import org.apache.poi.ss.usermodel.*;
+	import java.io.FileInputStream;
+	import java.io.FileOutputStream;
+	import java.io.IOException;
+	import org.apache.poi.ss.usermodel.Workbook;
+	import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+import org.openqa.selenium.WebDriver;
+
+import page_objects.Base_Class;
+
+public class ExcelUtils extends Base_Class {
+
+    public ExcelUtils(WebDriver driver) {
+        super(driver);
+    }
+
+    private Workbook workbook;
+    private Sheet sheet;
+    public String filePath = ("src/test/resources/testdata/TestData(1).xlsx", "LoginData");
+    // Load the Excel file and select a sheet
+    public void setExcelFile(String filePath, String sheetName) throws IOException {
+        FileInputStream fis = new FileInputStream(filePath);
+        workbook = new XSSFWorkbook(fis);
+        sheet = workbook.getSheet(sheetName);
+    }
+
+    // Read data from a specific cell
+    public String getCellData(int rowNum, int colNum) {
+        return sheet.getRow(rowNum).getCell(colNum).toString();
+    }
+
+    // Get total rows
+    public int getRowCount() {
+        return sheet.getPhysicalNumberOfRows();
+    }
+
+    // Get total columns
+    public int getColumnCount() {
+        return sheet.getRow(0).getPhysicalNumberOfCells();
+    }
+
+    // Write data to a specific cell
+    /*public void setCellData(String value, int rowNum, int colNum, String filePath) throws IOException {
+        Row row = sheet.getRow(rowNum);
+        if (row == null) row = sheet.createRow(rowNum);
+        Cell cell = row.getCell(colNum);
+        if (cell == null) cell = row.createCell(colNum);
+        cell.setCellValue(value);
+
+        FileOutputStream fileOut = new FileOutputStream(filePath);
+        workbook.write(fileOut);
+        workbook.close();
+        fileOut.close();
+    }
+*/
+    // Get data in 2D array for DataProvider
+    public Object[][] getTestData() {
+        int rows = getRowCount();
+        int cols = getColumnCount();
+
+        Object[][] data = new Object[rows - 1][cols]; // excluding header
+
+        for (int i = 1; i < rows; i++) { // start from 1 to skip header
+            for (int j = 0; j < cols; j++) {
+                data[i - 1][j] = sheet.getRow(i).getCell(j).toString();
+            }
+        }
+        return data;
+    }
+}
+
+
+
+	
+	
+	
+	
+	
+	
+	

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testng-results ignored="0" total="1" passed="0" failed="1" skipped="0">
+  <reporter-output>
+  </reporter-output>
+  <suite started-at="2025-08-24T17:43:11 IST" name="Suite" finished-at="2025-08-24T17:43:42 IST" duration-ms="31167">
+    <groups>
+    </groups>
+    <test started-at="2025-08-24T17:43:11 IST" name="Webinar Test" finished-at="2025-08-24T17:43:42 IST" duration-ms="31167">
+      <class name="test_cases.TC_Login">
+        <test-method is-config="true" signature="BrowserLaunch(java.lang.String,java.lang.String,java.lang.String)[pri:0, instance:test_cases.TC_Login@5bd82fed]" started-at="2025-08-24T17:43:11 IST" name="BrowserLaunch" finished-at="2025-08-24T17:43:42 IST" duration-ms="31061" status="PASS">
+          <params>
+            <param index="0">
+              <value>
+                <![CDATA[Classroom]]>
+              </value>
+            </param>
+            <param index="1">
+              <value>
+                <![CDATA[Mac]]>
+              </value>
+            </param>
+            <param index="2">
+              <value>
+                <![CDATA[chrome]]>
+              </value>
+            </param>
+          </params>
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- BrowserLaunch -->
+        <test-method signature="loginTest(java.lang.String,java.lang.String)[pri:0, instance:test_cases.TC_Login@5bd82fed]" started-at="2025-08-24T17:43:42 IST" name="loginTest" data-provider="loginData" finished-at="2025-08-24T17:43:42 IST" duration-ms="0" status="FAIL">
+          <exception class="java.lang.RuntimeException">
+            <message>
+              <![CDATA[java.io.FileNotFoundException: /Users/liftoff/Documents/Thrively-selenium/Thrively/src/test/resources/testdata/TestData(1).xlsx (No such file or directory)]]>
+            </message>
+            <full-stacktrace>
+              <![CDATA[java.lang.RuntimeException: java.io.FileNotFoundException: /Users/liftoff/Documents/Thrively-selenium/Thrively/src/test/resources/testdata/TestData(1).xlsx (No such file or directory)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodNoCheckedException(MethodInvocationHelper.java:58)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeDataProvider(MethodInvocationHelper.java:159)
+at org.testng.internal.Parameters.handleParameters(Parameters.java:809)
+at org.testng.internal.Parameters.handleParameters(Parameters.java:734)
+at org.testng.internal.invokers.ParameterHandler.handleParameters(ParameterHandler.java:72)
+at org.testng.internal.invokers.ParameterHandler.createParameters(ParameterHandler.java:51)
+at org.testng.internal.invokers.TestInvoker$MethodInvocationAgent.invoke(TestInvoker.java:949)
+at org.testng.internal.invokers.TestInvoker.invokeTestMethods(TestInvoker.java:203)
+at org.testng.internal.invokers.TestMethodWorker.invokeTestMethods(TestMethodWorker.java:154)
+at org.testng.internal.invokers.TestMethodWorker.run(TestMethodWorker.java:134)
+at java.base/java.util.ArrayList.forEach(ArrayList.java:1604)
+at org.testng.TestRunner.privateRun(TestRunner.java:741)
+at org.testng.TestRunner.run(TestRunner.java:616)
+at org.testng.SuiteRunner.runTest(SuiteRunner.java:421)
+at org.testng.SuiteRunner.runSequentially(SuiteRunner.java:413)
+at org.testng.SuiteRunner.privateRun(SuiteRunner.java:373)
+at org.testng.SuiteRunner.run(SuiteRunner.java:312)
+at org.testng.SuiteRunnerWorker.runSuite(SuiteRunnerWorker.java:52)
+at org.testng.SuiteRunnerWorker.run(SuiteRunnerWorker.java:95)
+at org.testng.TestNG.runSuitesSequentially(TestNG.java:1274)
+at org.testng.TestNG.runSuitesLocally(TestNG.java:1208)
+at org.testng.TestNG.runSuites(TestNG.java:1112)
+at org.testng.TestNG.run(TestNG.java:1079)
+at org.testng.remote.AbstractRemoteTestNG.run(AbstractRemoteTestNG.java:115)
+at org.testng.remote.RemoteTestNG.initAndRun(RemoteTestNG.java:293)
+at org.testng.remote.RemoteTestNG.main(RemoteTestNG.java:91)
+Caused by: java.io.FileNotFoundException: /Users/liftoff/Documents/Thrively-selenium/Thrively/src/test/resources/testdata/TestData(1).xlsx (No such file or directory)
+at java.base/java.io.FileInputStream.open0(Native Method)
+at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+at java.base/java.io.FileInputStream.<init>(FileInputStream.java:109)
+at utilities.ExcelUtils.setExcelFile(ExcelUtils.java:22)
+at utilities.Dataproviders.getLoginData(Dataproviders.java:26)
+at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:104)
+at java.base/java.lang.reflect.Method.invoke(Method.java:565)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:141)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethod(MethodInvocationHelper.java:86)
+at org.testng.internal.invokers.MethodInvocationHelper.invokeMethodNoCheckedException(MethodInvocationHelper.java:54)
+... 25 more
+]]>
+            </full-stacktrace>
+          </exception> <!-- java.lang.RuntimeException -->
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- loginTest -->
+        <test-method is-config="true" signature="postcondition()[pri:0, instance:test_cases.TC_Login@5bd82fed]" started-at="2025-08-24T17:43:42 IST" name="postcondition" finished-at="2025-08-24T17:43:42 IST" duration-ms="91" status="PASS">
+          <reporter-output>
+          </reporter-output>
+        </test-method> <!-- postcondition -->
+      </class> <!-- test_cases.TC_Login -->
+    </test> <!-- Webinar Test -->
+  </suite> <!-- Suite -->
+</testng-results>

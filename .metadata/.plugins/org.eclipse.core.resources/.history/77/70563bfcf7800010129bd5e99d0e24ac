@@ -1,0 +1,55 @@
+package utilities;
+
+import java.io.File;
+import java.io.IOException;
+
+import org.testng.annotations.DataProvider;
+
+public class Dataproviders {
+
+    ExcelUtils excel;
+
+
+
+	@DataProvider(name = "inviteCodeOptions")
+    public Object[][] getInviteCodeOptions() {
+        return new Object[][] {
+            { "YXAA4UZQ" },
+            { "" }
+        };
+	
+	}
+	
+	@DataProvider(name = "loginData")
+	public String [][] getLoginData() throws IOException {
+	    String filePath = new File("src/test/resources/testdata/TestData.xlsx").getAbsolutePath();
+	    System.out.println("Resolved File Path: " + filePath); // Debug
+	    ExcelUtils excel = new ExcelUtils(filePath);
+	 
+	    String[][] data = excel.getTestData("Sheet1"); // Replace with actual sheet name
+	    System.out.println("✅ Data fetched from Excel. Rows: " + data.length);
+	    
+	    return data;
+	}
+
+
+	
+	@DataProvider(name = "webinarTypes")
+	public Object[][] provideTypes() {
+	    return new Object[][] {
+	        {"new"},
+	        {"new"}
+	    };
+	}
+}
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	
+	

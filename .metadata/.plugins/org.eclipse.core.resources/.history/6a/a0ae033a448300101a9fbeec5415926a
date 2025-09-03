@@ -1,0 +1,194 @@
+ package utilities;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+
+import org.apache.poi.sl.usermodel.Sheet;
+import org.apache.poi.ss.usermodel.Cell;
+import org.apache.poi.ss.usermodel.CellStyle;
+import org.apache.poi.ss.usermodel.DataFormatter;
+import org.apache.poi.ss.usermodel.Row;
+import org.apache.poi.ss.usermodel.Workbook;
+import org.apache.poi.xssf.usermodel.XSSFCell;
+import org.apache.poi.xssf.usermodel.XSSFRow;
+import org.apache.poi.xssf.usermodel.XSSFSheet;
+import org.apache.poi.xssf.usermodel.XSSFWorkbook;
+
+
+public class ExcelUtils {
+
+    private static Workbook workbook;
+    private static org.apache.poi.ss.usermodel.Sheet sheet;
+
+    // Set Excel file and sheet
+    public void setExcelFile(String filePath, String sheetName) throws IOException {
+        FileInputStream fis = new FileInputStream(filePath);
+        workbook = new XSSFWorkbook(fis);
+        sheet = workbook.getSheet(sheetName);
+        if (sheet == null) {
+            throw new RuntimeException("Sheet '" + sheetName + "' not found in file: " + filePath);
+        }
+        System.out.println("✅ Loaded Excel File: " + filePath + ", Sheet: " + sheetName);
+    }
+
+    // Get total row count (excluding header)
+    public int getRowCount(String sheetName) {
+        Sheet currentSheet = (Sheet) workbook.getSheet(sheetName);
+        if (currentSheet == null) return 0;
+        int rowCount = ((XSSFSheet) currentSheet).getLastRowNum();
+        System.out.println("Row Count in sheet '" + sheetName + "': " + rowCount);
+        return rowCount;
+    }
+
+    // Get total column count from a specific row (1-based index)
+    public int getCellCount(String sheetName, int rowNum) {
+        Sheet currentSheet = (Sheet) workbook.getSheet(sheetName);
+        if (currentSheet == null) return 0;
+        XSSFRow row = ((XSSFSheet) currentSheet).getRow(rowNum);
+        if (row == null) return 0;
+        int cellCount = row.getLastCellNum();
+        System.out.println("Column Count in sheet '" + sheetName + "' Row " + rowNum + ": " + cellCount);
+        return cellCount;
+    }
+
+    // Get cell data
+    public String getCellData(String sheetName, int rowNum, int colNum) {
+        Sheet currentSheet = (Sheet) workbook.getSheet(sheetName);
+        if (currentSheet == null) return "";
+        Row row = ((XSSFSheet) currentSheet).getRow(rowNum);
+        if (row == null) return "";
+        Cell cell = row.getCell(colNum);
+        if (cell == null) return "";
+
+        DataFormatter formatter = new DataFormatter();
+        String data = formatter.formatCellValue(cell);
+        return data;
+    }
+
+    // Fetch all data from sheet as 2D array
+    public String[][] getTestData(String sheetName) {
+        int totalRows = getRowCount(sheetName);
+        int totalCols = getCellCount(sheetName, 1);
+
+        System.out.println("Total Rows: " + totalRows + ", Total Cols: " + totalCols);
+
+        String[][] data = new String[totalRows][totalCols];
+
+        for (int i = 1; i <= totalRows; i++) { // start from row 1 (skip header)
+            for (int j = 0; j < totalCols; j++) {
+                String value = getCellData(sheetName, i, j);
+                data[i - 1][j] = value;
+                System.out.println("Data [" + (i - 1) + "][" + j + "] = " + value);
+            }
+        }
+        return data;
+    }
+}
+
+        
+        
+        
+        
+        
+        
+        
+
+      /*  public ExcelUtils(String path) {
+            this.path = path;
+        }
+
+        public int getRowCount(String sheetName) throws IOException {
+            fi = new FileInputStream(path);
+            workbook = new XSSFWorkbook(fi);
+            sheet = workbook.getSheet(sheetName);
+            int rowcount = sheet.getLastRowNum();
+            workbook.close();
+            fi.close();
+            return rowcount;
+        }
+        
+        
+        
+        public int getCellCount(String sheetName, int rownum) throws IOException {
+            fi = new FileInputStream(path);
+            workbook = new XSSFWorkbook(fi);
+            sheet = workbook.getSheet(sheetName);
+            row = sheet.getRow(rownum);
+            int cellcount = row.getLastCellNum();
+            workbook.close();
+            fi.close();
+            return cellcount;
+        }
+
+        
+        public String getCellData(String sheetName, int rownum, int colnum) throws IOException {
+            fi = new FileInputStream(path);
+            workbook = new XSSFWorkbook(fi);
+            sheet = workbook.getSheet(sheetName);
+            row = sheet.getRow(rownum);
+            cell = row.getCell(colnum);
+
+            DataFormatter formatter = new DataFormatter();
+            String data;
+            try {
+                data = formatter.formatCellValue(cell); // Returns the formatted value as String
+            } catch (Exception e) {
+                data = "";
+            }
+            workbook.close();
+            fi.close();
+            return data;
+        }     
+        
+        public String[][] getTestData(String Sheetname) throws IOException {
+            
+           
+
+            int totalrows = getRowCount(Sheetname);
+            int totalcols = getCellCount(Sheetname , 2);
+            
+            System.out.println("Sheet: " + Sheetname);
+            System.out.println("Total Rows (excluding header): " + totalrows);
+            System.out.println("Total Columns: " + totalcols);
+            
+            
+
+            String logindata[][] = new String[totalrows][totalcols]; // 2D array
+
+            for (int i = 1; i <= totalrows; i++) { // Rows
+                for (int j = 0; j < totalcols; j++) { // Columns
+                	String cellData  = getCellData(Sheetname, i, j);
+                   logindata[i - 1][j] = cellData;
+
+                   System.out.print("Row " + i + " Col " + j + " = " + cellData + " | ");
+                }
+                System.out.println(); 
+            }
+            return logindata; // Returning 2D array
+        }
+
+
+    // Get data in 2D array for DataProvider
+    /* public Object[][] getTestData() {
+        int rows = getRowCount();
+        int cols = getColumnCount();
+
+        Object[][] data = new Object[rows - 1][cols]; // excluding header
+
+        for (int i = 1; i < rows; i++) { // start from 1 to skip header
+            for (int j = 0; j < cols; j++) {
+               data[i - 1][j] = sheet.getRow(i).getCell(j).toString();
+            }
+        }
+        return data;
+    }*/
+        
+
+	
+	
+	
+	
+	
+	
+	
