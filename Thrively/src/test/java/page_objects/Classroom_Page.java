@@ -4,7 +4,7 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import com.epam.healenium.SelfHealingDriver;
+
 
 public class Classroom_Page extends Base_Class {
 

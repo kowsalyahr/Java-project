@@ -7,7 +7,6 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 
-import com.epam.healenium.SelfHealingDriver;
 
 public class Parent_Registration_page extends Base_Class {
 

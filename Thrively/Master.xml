@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 
-
 <suite name="Suite">
-
 
   <test name="Webinar Test">
    <parameter name="PageURL" value="Classroom"/>
@@ -11,7 +9,7 @@
    <parameter name="browser" value="chrome"/>
    
     <classes>
-      <class name="test_cases.TC_Login"/>
+      <class name="test_cases.TC_Educator_Signup"/>
     </classes>
   </test>
 </suite>

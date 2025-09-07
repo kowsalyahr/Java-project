@@ -8,7 +8,6 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.FindBy;
 
-import com.epam.healenium.SelfHealingDriver;
 
 public class Student_Registration extends Base_Class {
 	 public Student_Registration(WebDriver driver) {
