@@ -24,10 +24,10 @@ public class Dataproviders {
 	
 	@DataProvider(name = "LoginData")
     public Object[][] getLoginData() throws Exception {
-		String filePath = System.getProperty("user.dir") + "/src/test/resources/testdata/LoginTestData.xlsx";
+		String filePath = System.getProperty("user.dir") + "/testdata/Kowsu_credentials.xlsx";
 		System.out.println("Excel File Path: " + filePath);
 
-        String sheetName = "LoginData";
+        String sheetName = "Sheet1";
         
         ExcelUtils excel = new ExcelUtils();
         excel.setExcelFile(filePath, sheetName);

@@ -31,11 +31,23 @@ public class Login_Page extends Base_Class{
 	
 	
 	
+	public void setEmailusername(String username){
+		
+		LoginUsername.sendKeys(username);
+		
+	}
 	
+	public void setPassword(String pwd) {
+		Password.sendKeys(pwd);
+		
+		
+	}
 	
-	
-	
-	
+	public void setlogin()
+	{
+		Loginbutton.click();
+		
+	}
 	
 	
 	

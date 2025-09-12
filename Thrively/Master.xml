@@ -9,7 +9,7 @@
    <parameter name="browser" value="chrome"/>
    
     <classes>
-      <class name="test_cases.TC_Educator_Signup"/>
+      <class name="test_cases.TC_Login"/>
     </classes>
   </test>
 </suite>

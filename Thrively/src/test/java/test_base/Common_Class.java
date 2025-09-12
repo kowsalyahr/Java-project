@@ -189,6 +189,8 @@ public class Common_Class {
         logger.warn("No suitable content found in multipart.");
         return "";
     }
+    
+    
     public String captureScreen(String tname) throws IOException {
 
         String timeStamp = new SimpleDateFormat("yyyyMMddhhmmss").format(new Date());

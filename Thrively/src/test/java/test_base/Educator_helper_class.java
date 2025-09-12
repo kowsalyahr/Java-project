@@ -135,16 +135,6 @@ public class Educator_helper_class  extends Common_Class{
 	        Assert.fail("Test failed due to exception: " + e.getMessage());
 	    }
 	}
-
-	
-
-	
-	
-	
-	
-	
-	
-	
 	
 }
 	

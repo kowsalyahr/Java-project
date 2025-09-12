@@ -2814,3 +2814,37 @@ Session ID: 9b7b96b5861a1e99cabe642b880e8f32
 15:27:09 [main] ERROR test_base.Educator_helper_class - Error during educator sign-up via webinar: Expected condition failed: waiting for visibility of Proxy element for: DefaultElementLocator 'By.xpath: //button[normalize-space(text())='Register For Free'][1]' (tried for 20 second(s) with 500 milliseconds interval)
 15:27:09 [main] INFO  test_cases.TC_Educator_Signup - Closing browser...
 15:27:09 [main] INFO  test_cases.TC_Educator_Signup - Browser closed.
+21:17:56 [main] INFO  test_cases.TC_Login - Starting browser initialization...
+21:18:29 [main] INFO  test_cases.TC_Login - Browser launched and maximized
+21:19:02 [main] INFO  test_cases.TC_Login - Closing browser...
+21:19:02 [main] INFO  test_cases.TC_Login - Browser closed.
+21:24:28 [main] INFO  test_cases.TC_Login - Starting browser initialization...
+21:24:33 [main] INFO  test_cases.TC_Login - Browser launched and maximized
+21:25:04 [main] INFO  utilities.ExcelUtils - excel file is running
+21:25:04 [main] DEBUG org.apache.poi.openxml4j.opc.PackageRelationshipCollection - Parsing relationship: /xl/_rels/workbook.xml.rels
+21:25:04 [main] DEBUG org.apache.poi.openxml4j.opc.PackageRelationshipCollection - Parsing relationship: /_rels/.rels
+21:25:04 [main] INFO  utilities.Dataproviders - sheet found!
+21:25:23 [main] INFO  test_cases.TC_Login - Closing browser...
+21:25:23 [main] INFO  test_cases.TC_Login - Browser closed.
+22:02:52 [main] INFO  test_cases.TC_Login - Starting browser initialization...
+22:02:58 [main] INFO  test_cases.TC_Login - Browser launched and maximized
+22:03:22 [main] INFO  utilities.ExcelUtils - excel file is running
+22:03:22 [main] WARN  org.apache.poi.openxml4j.opc.OPCPackage - Unable to call close() on a package that hasn't been fully opened yet
+22:03:22 [main] INFO  test_cases.TC_Login - Closing browser...
+22:03:22 [main] INFO  test_cases.TC_Login - Browser closed.
+22:12:51 [main] INFO  test_cases.TC_Login - Starting browser initialization...
+22:12:57 [main] INFO  test_cases.TC_Login - Browser launched and maximized
+22:13:26 [main] INFO  utilities.ExcelUtils - excel file is running
+22:13:26 [main] DEBUG org.apache.poi.openxml4j.opc.PackageRelationshipCollection - Parsing relationship: /xl/_rels/workbook.xml.rels
+22:13:26 [main] DEBUG org.apache.poi.openxml4j.opc.PackageRelationshipCollection - Parsing relationship: /_rels/.rels
+22:13:26 [main] INFO  utilities.Dataproviders - sheet found!
+22:13:26 [main] INFO  test_cases.TC_Login - Closing browser...
+22:13:26 [main] INFO  test_cases.TC_Login - Browser closed.
+22:14:52 [main] INFO  test_cases.TC_Login - Starting browser initialization...
+22:14:58 [main] INFO  test_cases.TC_Login - Browser launched and maximized
+22:15:35 [main] INFO  utilities.ExcelUtils - excel file is running
+22:15:35 [main] DEBUG org.apache.poi.openxml4j.opc.PackageRelationshipCollection - Parsing relationship: /xl/_rels/workbook.xml.rels
+22:15:35 [main] DEBUG org.apache.poi.openxml4j.opc.PackageRelationshipCollection - Parsing relationship: /_rels/.rels
+22:15:35 [main] INFO  utilities.Dataproviders - sheet found!
+22:15:50 [main] INFO  test_cases.TC_Login - Closing browser...
+22:15:50 [main] INFO  test_cases.TC_Login - Browser closed.
